@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charities: MCQ Exercise</title>
+<style>
+:root{--bg:#ffffff;--surface:#fff;--ink:#1d1b2e;--muted:#625e78;--line:#d9d4ea;--accent:#2f3fa3;--accent-ink:#fff;--hl:#ffd24a;--ok:#17703f;--okbg:#dcf2e3;--bad:#a7231b;--badbg:#fbe0dd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:none){:root:not([data-theme="light"]){--bg:#15141f;--surface:#211f31;--ink:#efedf8;--muted:#aaa6c4;--line:#3b3856;--accent:#9aa8ff;--accent-ink:#13123a;--hl:#a4851c;--ok:#86e0a8;--okbg:#1c3a29;--bad:#ff9f97;--badbg:#472220}}
+:root[data-theme="dark"]{--bg:#15141f;--surface:#211f31;--ink:#efedf8;--muted:#aaa6c4;--line:#3b3856;--accent:#9aa8ff;--accent-ink:#13123a;--hl:#a4851c;--ok:#86e0a8;--okbg:#1c3a29;--bad:#ff9f97;--badbg:#472220}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Segoe UI","Trebuchet MS",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:2rem;line-height:1.15;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:16px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.95rem}
+.q{font-size:1.15rem;margin:6px 0 14px}
+.q u{text-decoration:none;border-bottom:3px solid var(--hl);padding:0 12px}
+.q mark{background:var(--hl);color:#1d1b2e;padding:1px 8px;border-radius:5px;font-weight:700}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:.95rem;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.no{display:block;background:var(--badbg);color:var(--bad)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);margin-left:6px}
+.btn[hidden]{display:none}
+.modes{display:grid;gap:10px}
+.modes .opt b{display:block}.modes .opt span{font-size:.95rem;color:var(--muted)}
+.res{text-align:center}.res .big{font-family:Georgia,serif;font-size:3rem;margin:4px 0}
+.miss{text-align:left;margin-top:12px;font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Charities: MCQ exercise</h1>
+<p class="sub">16 questions. Choose one answer for each.</p>
+<div class="card">
+<div class="meta"><span id="pos"></span><span id="sc"></span></div>
+<div class="bar"><i id="bar"></i></div>
+<div id="body"></div>
+</div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const W={
+poverty:"Having very little money. Not enough food, clothes or a home.",
+fundraising:"Getting money from many people for a good idea.",
+accommodation:"A place to live or sleep.",
+vulnerable:"Not strong. Easy to hurt. Needs protection.",
+stray:"A dog or cat with no home and no owner.",
+abandon:"To leave a person or animal and never come back.",
+adopt:"To take an animal into your home as your own.",
+cruelty:"Being very unkind and hurting someone on purpose.",
+welfare:"Good health and a safe, happy life.",
+inspector:"A person who visits places to check them.",
+ethical:"Good and fair. Not hurting people, animals or nature.",
+campaign:"Many actions to make people think or do something.",
+sponsor:"To pay money every month to help a person, animal or event.",
+shelter:"A safe place for people or animals to stay.",
+injured:"Hurt in the body.",
+support:"To help someone with their problems."};
+const S=[
+["Oxfam works in countries where many families live in ____ and have little food.","poverty",["campaign","stray","injured"]],
+["The charity is doing ____ to get money for a new building.","fundraising",["poverty","cruelty","accommodation"]],
+["The YMCA gives young homeless people ____, so they have a bed.","accommodation",["inspector","campaign","cruelty"]],
+["Small children and old people can be ____. They need protection.","vulnerable",["ethical","stray","inspector"]],
+["The ____ dog sleeps on the street. It has no owner.","stray",["inspector","campaign","ethical"]],
+["It is cruel to ____ a dog. You must never leave it alone forever.","abandon",["adopt","sponsor","support"]],
+["Anna wants to ____ a cat and take it home.","adopt",["abandon","sponsor","support"]],
+["The RSPCA helps animals that suffer ____ from bad owners.","cruelty",["poverty","welfare","campaign"]],
+["Vets check the dog’s ____ to see if it is healthy and happy.","welfare",["poverty","cruelty","accommodation"]],
+["An RSPCA ____ visits a house to check that the animals are safe.","inspector",["stray","campaign","shelter"]],
+["This shop sells ____ clothes. The workers get fair pay.","ethical",["injured","stray","vulnerable"]],
+["Oxfam has a new ____ on TV to make people think about hunger.","campaign",["shelter","welfare","injured"]],
+["I ____ a dog at the centre. I pay £10 every month, and the dog stays there.","sponsor",["abandon","adopt","stray"]],
+["The dogs stay in a ____ until a new family comes.","shelter",["poverty","inspector","welfare"]],
+["The cat is ____. Its leg is hurt and it needs a vet.","injured",["ethical","fundraising","accommodation"]],
+["Volunteers ____ people who have problems. They listen and help.","support",["abandon","adopt","injured"]]];
+
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+let qs,i,score,missed,locked;
+
+function menu(){
+$("#pos").textContent="";$("#sc").textContent="";$("#bar").style.width="0";
+$("#body").innerHTML=`<div class="modes"><button class="opt" data-m="m"><b>Choose the meaning</b><span>See a word. Pick the correct definition.</span></button><button class="opt" data-m="s"><b>Complete the sentence</b><span>Read a sentence. Pick the missing word.</span></button></div>`;
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>start(b.dataset.m));
+}
+function start(m){
+const words=Object.keys(W);
+qs=sh(m==="m"
+?words.map(w=>[`What does <mark>${w}</mark> mean?`,W[w],sh(words.filter(x=>x!==w)).slice(0,3).map(x=>W[x]),w])
+:S.map(([t,a,d])=>[t.replace("____","<u>&nbsp;&nbsp;&nbsp;</u>"),a,d,a]));
+i=0;score=0;missed=[];render()}
+function render(){
+if(i>=qs.length)return finish();
+const [t,ans,ds,key]=qs[i];locked=false;
+$("#pos").textContent=`Question ${i+1} of ${qs.length}`;$("#sc").textContent=`Score: ${score}`;
+$("#bar").style.width=(i/qs.length*100)+"%";
+const body=$("#body");
+body.innerHTML=`<p class="q">${t}</p><div class="opts"></div><div class="fb" id="fb"></div><button class="btn" id="nx" hidden></button>`;
+const box=body.querySelector(".opts");
+sh([ans,...ds]).forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>pick(b,o,ans,key,box);box.append(b)});
+$("#nx").onclick=()=>{i++;render()};
+}
+function pick(b,o,ans,key,box){
+if(locked)return;locked=true;
+const ok=o===ans;if(ok)score++;else missed.push(key);
+box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===ans)x.classList.add("ok")});
+if(!ok)b.classList.add("no");
+const fb=$("#fb");fb.className="fb "+(ok?"ok":"no");
+fb.textContent=(ok?"Correct! ":"Not quite. ")+key+" = "+W[key];
+$("#sc").textContent=`Score: ${score}`;
+const nx=$("#nx");nx.hidden=false;nx.textContent=i===qs.length-1?"See my result":"Next question";nx.focus();
+}
+function finish(){
+$("#bar").style.width="100%";$("#pos").textContent="Finished";
+const pct=Math.round(score/qs.length*100);
+const msg=pct===100?"Perfect! You know all the words.":pct>=70?"Very good! Check the words below.":"Good try! Study the words and try again.";
+$("#body").innerHTML=`<div class="res"><div class="big">${score} / ${qs.length}</div><p>${msg}</p>${missed.length?`<div class="miss"><b>Words to review:</b><br>${[...new Set(missed)].map(w=>`${w}: ${W[w]}`).join("<br>")}</div>`:""}<button class="btn" id="rt">Try again</button><button class="btn ghost" id="mn">Change exercise</button></div>`;
+$("#rt").onclick=()=>start(qs[0][2].length&&!S.some(s=>s[1]===qs[0][1])?"m":"s");
+$("#mn").onclick=menu;
+}
+menu();
+</script>
+</body>
+</html>
